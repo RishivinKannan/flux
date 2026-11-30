@@ -231,6 +231,9 @@ async function initialize() {
             });
         }, 10000);
     });
+    // Outlive the Go agent's 90 s idle reuse, or its POST lands on a socket Node is closing and gets a reset.
+    server.keepAliveTimeout = 95000;
+    server.headersTimeout = 96000;
 }
 
 async function shutdown() {
